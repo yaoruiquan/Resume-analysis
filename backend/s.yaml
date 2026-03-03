@@ -1,0 +1,24 @@
+edition: 1.0.0
+name: resume-analysis
+services:
+  resume-function:
+    component: fc
+    props:
+      region: cn-shanghai
+      serviceName: resume-analysis
+      functionName: resume-api
+      runtime: container
+      timeout: 120
+      memorySize: 2048
+      cpu: 1
+      port: 8000
+      customContainer:
+        image: your-dockerhub-username/resume-backend:latest
+        command: ["uvicorn"]
+        args: ["app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+      environmentVariables:
+        DASHSCOPE_API_KEY: ${env.DASHSCOPE_API_KEY}
+        REDIS_HOST: ${env.REDIS_HOST}
+        REDIS_PORT: ${env.REDIS_PORT}
+        REDIS_PASSWORD: ${env.REDIS_PASSWORD}
+        REDIS_DB: "0"
